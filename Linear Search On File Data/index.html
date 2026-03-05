@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Linear Search on File Data</title>
+    </head>
+    <body>
+        <div>
+            <input type="text" id="word" placeholder="Enter word here">
+            <br>
+            <br>
+            <button type="button" onclick="search()">Search</button>
+        </div>
+        <div id="result"></div>
+        <script>
+            var word = document.getElementById("word");
+            var result = document.getElementById("result");
+
+            function search()
+            {
+                if(window.location.protocol == 'file:')
+                {
+                    alert('Please open the file in apache server.');
+                }
+                else
+                {
+                    var xhttp = new XMLHttpRequest();
+                    xhttp.onload = function() {
+                        result.innerHTML = this.responseText;
+                    }
+                    let inputword = word.value.trim();
+                    xhttp.open("GET", "getdata.php?str=" + inputword, true);
+                    xhttp.send();
+                }
+            }
+        </script>
+    </body>
+</html>
